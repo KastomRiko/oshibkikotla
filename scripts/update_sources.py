@@ -3,6 +3,7 @@
 import json
 import os
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -30,7 +31,8 @@ def main():
 
     for feed in config.get("feeds", []):
         try:
-            request = urllib.request.Request(feed["url"], headers={"User-Agent": UA})
+            url = urllib.parse.quote(feed["url"], safe=":/?#[]@!$&'()*+,;=~-._%")
+            request = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(request, timeout=25) as response:
                 raw = response.read(2_000_000)
             root = ET.fromstring(raw)
