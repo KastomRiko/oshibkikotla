@@ -10,6 +10,7 @@ SITE = ROOT / "site"
 BASE = "https://kastomriko.github.io/oshibkikotla"
 BRANDS = [
     ("baxi", "Baxi", "Коды ошибок газовых котлов Baxi"),
+    ("vaillant", "Vaillant", "Коды ошибок котлов Vaillant"),
     ("navien", "Navien", "Коды ошибок газовых котлов Navien"),
     ("protherm", "Protherm", "Коды ошибок котлов Protherm"),
     ("ariston", "Ariston", "Коды ошибок газовых котлов Ariston"),
@@ -125,21 +126,22 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         title, description = esc(e.get("title")), esc(e.get("description"))
         user_action = esc(e.get("user_action"))
         source_url, source_name = esc(e.get("source_url")), esc(e.get("source_name", "Руководство производителя"))
+        brand_slug = next((b[0] for b in BRANDS if b[1].lower() == str(e.get("brand", "")).lower()), "proizvoditeli")
         canonical = BASE + "/kody-oshibok/" + slug + ".html"
         body = f"""
-<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/baxi/">Baxi</a> / {model}</p>
-<h1>Ошибка {code} на котле BAXI {model}</h1>
-<p class="lead">{title}. Расшифровка приведена для серии {model}; у других моделей BAXI значение кода может отличаться.</p>
+<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/{brand_slug}/">{brand}</a> / {model}</p>
+<h1>Ошибка {code} на котле {brand} {model}</h1>
+<p class="lead">{title}. Расшифровка приведена для серии {model}; у других моделей {brand} значение кода может отличаться.</p>
 <h2>Что означает ошибка {code}</h2><p>{description}</p>
 <h2>Что может сделать пользователь</h2><p>{user_action}</p>
 <table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr></tbody></table>
 <h2>Официальный источник</h2><p><a href="{source_url}" rel="nofollow noopener">{source_name} (PDF)</a></p>
 <div class="notice">Не снимайте защитные блокировки, не регулируйте газовый клапан и не ремонтируйте электрические узлы самостоятельно. При повторной ошибке обратитесь в авторизованный сервис.</div>
-<p><a href="/oshibkikotla/baxi/">Все проверенные ошибки BAXI</a></p>
+<p><a href="/oshibkikotla/{brand_slug}/">Все проверенные ошибки {brand}</a></p>
 """
         (SITE / "kody-oshibok" / (slug + ".html")).write_text(page(
-            f"BAXI {model}: ошибка {code} — расшифровка",
-            f"Что означает ошибка {code} на котле BAXI {model}. Значение кода, разрешённые действия пользователя и ссылка на официальное руководство.",
+            f"{brand} {model}: ошибка {code} — расшифровка",
+            f"Что означает ошибка {code} на котле {brand} {model}. Значение кода, разрешённые действия пользователя и ссылка на официальное руководство.",
             body, canonical
         ), encoding="utf-8")
 
