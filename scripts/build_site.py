@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
     ]
     active_brand_names = ", ".join(name for _, name, _ in active_brands)
     brand_cards = "".join(
-        f'<a class="card" href="/oshibkikotla/proizvoditeli/{slug}/"><strong>{name}</strong><span class="muted">{label}</span></a>'
+        f'<a class="card" href="/oshibkikotla/{slug}/"><strong>{name}</strong><span class="muted">{label}</span></a>'
         for slug, name, label in active_brands
     )
     home_body = f"""
@@ -103,9 +103,9 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
             for e in brand_errors
         ) or '<p class="muted">Проверенные карточки для этого производителя будут добавляться после сверки с официальной документацией.</p>'
         body = f'<p class="muted"><a href="/oshibkikotla/">Главная</a> / Производители</p><h1>{esc(label)}</h1><p class="lead">Расшифровки привязаны к серии котла. Не переносите значение кода с одной серии на другую без проверки инструкции.</p><h2>Проверенные карточки</h2><ul>{rows}</ul>'
-        folder = SITE / "proizvoditeli" / slug
+        folder = SITE / slug
         folder.mkdir(parents=True)
-        (folder / "index.html").write_text(page(label, "Проверенные расшифровки кодов ошибок " + name + " с указанием серии котла и официальных источников.", body, BASE + "/proizvoditeli/" + slug + "/"), encoding="utf-8")
+        (folder / "index.html").write_text(page(label, "Проверенные расшифровки кодов ошибок " + name + " с указанием серии котла и официальных источников.", body, BASE + "/" + slug + "/"), encoding="utf-8")
 
     error_items = "".join(
         f'<li><a href="/oshibkikotla/kody-oshibok/{esc(e["slug"])}.html">{esc(e["brand"])} {esc(e["model"])} — {esc(e["code"])}</a>: {esc(e["title"])}</li>'
@@ -130,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 <table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr></tbody></table>
 <h2>Официальный источник</h2><p><a href="{source_url}" rel="nofollow noopener">{source_name} (PDF)</a></p>
 <div class="notice">Не снимайте защитные блокировки, не регулируйте газовый клапан и не ремонтируйте электрические узлы самостоятельно. При повторной ошибке обратитесь в авторизованный сервис.</div>
-<p><a href="/oshibkikotla/proizvoditeli/baxi/">Все проверенные ошибки BAXI</a></p>
+<p><a href="/oshibkikotla/baxi/">Все проверенные ошибки BAXI</a></p>
 """
         (SITE / "kody-oshibok" / (slug + ".html")).write_text(page(
             f"BAXI {model}: ошибка {code} — расшифровка",
@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         ), encoding="utf-8")
 
     urls = [BASE + "/", BASE + "/kody-oshibok/"]
-    urls += [BASE + "/proizvoditeli/" + slug + "/" for slug, _, _ in active_brands]
+    urls += [BASE + "/" + slug + "/" for slug, _, _ in active_brands]
     urls += [BASE + "/kody-oshibok/" + e["slug"] + ".html" for e in errors]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
