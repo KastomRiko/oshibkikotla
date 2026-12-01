@@ -31,6 +31,7 @@ def read_json(path, default):
 
 
 def page(title, description, body, canonical):
+    verification = '<meta name="yandex-verification" content="a4eab3ffc93a3f04">' if canonical == BASE + "/" else ""
     schema = json.dumps({
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -42,6 +43,7 @@ def page(title, description, body, canonical):
     return f"""<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css">
