@@ -18,6 +18,14 @@ BRANDS = [
     ("buderus", "Buderus", "Коды ошибок котлов Buderus"),
 ]
 
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#0d1117"/>'
+    '<path d="M32 9C41 20 46 27 46 37a14 14 0 0 1-28 0c0-10 5-17 14-28Z" fill="#58a6ff"/>'
+    '<path d="M32 26c4 6 7 10 7 15a7 7 0 0 1-14 0c0-5 3-9 7-15Z" fill="#0d1117"/>'
+    '</svg>'
+)
+
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
@@ -47,6 +55,7 @@ def page(title, description, body, canonical):
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/oshibkikotla/favicon.svg">
 {verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
@@ -64,6 +73,7 @@ def main():
     (SITE / "assets").mkdir(parents=True)
     (SITE / "kody-oshibok").mkdir()
     (SITE / "proizvoditeli").mkdir()
+    (SITE / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     errors_data = read_json(ROOT / "data" / "errors.json", {"errors": []})
     discovered = read_json(ROOT / "data" / "discovered.json", {"items": []})
     errors = [e for e in errors_data.get("errors", []) if e.get("verified") and e.get("slug") and e.get("source_url")]
