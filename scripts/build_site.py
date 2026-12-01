@@ -31,11 +31,19 @@ def read_json(path, default):
 
 
 def page(title, description, body, canonical):
+    schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": description,
+        "url": canonical,
+        "inLanguage": "ru-RU",
+    }, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">
+<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css">
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Ошибки котлов</a><span>Справочник неисправностей</span></header>
