@@ -21,7 +21,7 @@ GitHub Actions:
 - `data/discovered.json` — очередь найденных публикаций;
 - `scripts/update_sources.py` — сбор RSS;
 - `scripts/build_site.py` — генерация статического сайта;
-- `.github/workflows/update.yml` — расписание и публикация.
+- `.github/workflows/update.yml` — обновление очереди, сборка и публикация трижды в день (05:00, 13:00 и 21:00 МСК).\n- `.github/workflows/audit.yml` — ежедневный технический и SEO-аудит в 19:30 МСК, отчёт сохраняется как артефакт на 14 дней.\n- `scripts/audit_site.py` — проверка title, description, H1, canonical, JSON-LD, sitemap и внутренних ссылок.
 
 ## Локальная сборка
 
