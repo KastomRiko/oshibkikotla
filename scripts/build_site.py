@@ -70,9 +70,14 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
+    active_brands = [
+        item for item in BRANDS
+        if any(str(e.get("brand", "")).lower() == item[1].lower() for e in errors)
+    ]
+    active_brand_names = ", ".join(name for _, name, _ in active_brands)
     brand_cards = "".join(
         f'<a class="card" href="/oshibkikotla/proizvoditeli/{slug}/"><strong>{name}</strong><span class="muted">{label}</span></a>'
-        for slug, name, label in BRANDS
+        for slug, name, label in active_brands
     )
     home_body = f"""
 <p class="muted">Коды ошибок · причины неисправностей · диагностика</p>
@@ -87,11 +92,11 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 """
     (SITE / "index.html").write_text(page(
         "Ошибки газовых котлов — коды, причины и диагностика",
-        "Справочник кодов ошибок газовых котлов Baxi, Navien, Protherm, Ariston, Bosch и Buderus. Расшифровки с привязкой к моделям и руководствам.",
+        f"Справочник кодов ошибок газовых котлов {active_brand_names}. Расшифровки с привязкой к моделям и руководствам.",
         home_body, BASE + "/"
     ), encoding="utf-8")
 
-    for slug, name, label in BRANDS:
+    for slug, name, label in active_brands:
         brand_errors = [e for e in errors if str(e.get("brand", "")).lower() == name.lower()]
         rows = "".join(
             f'<li><a href="/oshibkikotla/kody-oshibok/{esc(e["slug"])}.html">{esc(e["model"])} — {esc(e["code"])}</a>: {esc(e["title"])}</li>'
@@ -134,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         ), encoding="utf-8")
 
     urls = [BASE + "/", BASE + "/kody-oshibok/"]
-    urls += [BASE + "/proizvoditeli/" + slug + "/" for slug, _, _ in BRANDS]
+    urls += [BASE + "/proizvoditeli/" + slug + "/" for slug, _, _ in active_brands]
     urls += [BASE + "/kody-oshibok/" + e["slug"] + ".html" for e in errors]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
