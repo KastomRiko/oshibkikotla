@@ -1,0 +1,39 @@
+name: Daily SEO and technical audit
+
+on:
+  schedule:
+    # 16:30 UTC = 19:30 Moscow time
+    - cron: "30 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh discovery queue
+        run: python scripts/update_sources.py
+      - name: Build website for audit
+        run: python scripts/build_site.py
+      - name: Check SEO metadata, sitemap and internal links
+        run: python scripts/audit_site.py
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-report
+          path: audit-report.json
+          if-no-files-found: warn
+          retention-days: 14
