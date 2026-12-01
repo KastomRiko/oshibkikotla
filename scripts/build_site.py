@@ -106,6 +106,11 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         folder = SITE / slug
         folder.mkdir(parents=True)
         (folder / "index.html").write_text(page(label, "Проверенные расшифровки кодов ошибок " + name + " с указанием серии котла и официальных источников.", body, BASE + "/" + slug + "/"), encoding="utf-8")
+        legacy = SITE / "proizvoditeli" / slug
+        legacy.mkdir(parents=True, exist_ok=True)
+        target = BASE + "/" + slug + "/"
+        legacy_html = f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={target}"><link rel="canonical" href="{target}"><meta name="robots" content="noindex,follow"><title>Раздел {esc(name)}</title></head><body><p>Раздел переехал: <a href="{target}">{esc(name)}</a>.</p></body></html>'
+        (legacy / "index.html").write_text(legacy_html, encoding="utf-8")
 
     error_items = "".join(
         f'<li><a href="/oshibkikotla/kody-oshibok/{esc(e["slug"])}.html">{esc(e["brand"])} {esc(e["model"])} — {esc(e["code"])}</a>: {esc(e["title"])}</li>'
@@ -122,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
         source_url, source_name = esc(e.get("source_url")), esc(e.get("source_name", "Руководство производителя"))
         canonical = BASE + "/kody-oshibok/" + slug + ".html"
         body = f"""
-<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/proizvoditeli/baxi/">Baxi</a> / {model}</p>
+<p class="muted"><a href="/oshibkikotla/">Главная</a> / <a href="/oshibkikotla/baxi/">Baxi</a> / {model}</p>
 <h1>Ошибка {code} на котле BAXI {model}</h1>
 <p class="lead">{title}. Расшифровка приведена для серии {model}; у других моделей BAXI значение кода может отличаться.</p>
 <h2>Что означает ошибка {code}</h2><p>{description}</p>
