@@ -18,6 +18,7 @@ class PageParser(HTMLParser):
         self.in_title = False
         self.h1 = 0
         self.meta_description = False
+        self.noindex = False
         self.canonical = []
         self.jsonld = 0
         self.links = []
@@ -30,6 +31,8 @@ class PageParser(HTMLParser):
             self.h1 += 1
         elif tag == "meta" and attrs.get("name", "").lower() == "description":
             self.meta_description = bool(attrs.get("content", "").strip())
+        elif tag == "meta" and attrs.get("name", "").lower() == "robots":
+            self.noindex = "noindex" in (attrs.get("content", "").lower())
         elif tag == "link" and attrs.get("rel", "").lower() == "canonical":
             self.canonical.append(attrs.get("href", ""))
         elif tag == "script" and attrs.get("type") == "application/ld+json":
@@ -61,17 +64,24 @@ def main():
         parser.feed(source)
         if not parser.title:
             errors.append(f"{rel}: отсутствует title")
-        if not parser.meta_description:
-            errors.append(f"{rel}: отсутствует meta description")
-        if parser.h1 != 1:
-            errors.append(f"{rel}: ожидался один H1, найдено {parser.h1}")
-        if len(parser.canonical) != 1 or not parser.canonical[0]:
-            errors.append(f"{rel}: canonical отсутствует или указан несколько раз")
-        if parser.jsonld == 0:
-            warnings.append(f"{rel}: нет JSON-LD")
-        if len(source) < 500:
-            warnings.append(f"{rel}: подозрительно маленький HTML ({len(source)} байт)")
-        pages.append({"path": rel, "title": parser.title, "canonical": parser.canonical[0] if parser.canonical else ""})
+        # Redirect stubs (meta noindex) intentionally carry no H1/description/canonical.
+        if not parser.noindex:
+            if not parser.meta_description:
+                errors.append(f"{rel}: отсутствует meta description")
+            if parser.h1 != 1:
+                errors.append(f"{rel}: ожидался один H1, найдено {parser.h1}")
+            if len(parser.canonical) != 1 or not parser.canonical[0]:
+                errors.append(f"{rel}: canonical отсутствует или указан несколько раз")
+            if parser.jsonld == 0:
+                warnings.append(f"{rel}: нет JSON-LD")
+            if len(source) < 500:
+                warnings.append(f"{rel}: подозрительно маленький HTML ({len(source)} байт)")
+        pages.append({
+            "path": rel,
+            "title": parser.title,
+            "canonical": parser.canonical[0] if parser.canonical else "",
+            "redirect": parser.noindex,
+        })
 
     sitemap = SITE / "sitemap.xml"
     if not sitemap.exists():
@@ -87,7 +97,7 @@ def main():
             if not loc.startswith(BASE + "/"):
                 errors.append(f"sitemap: URL вне адреса сайта: {loc}")
         for page in pages:
-            if page["canonical"] not in locs:
+            if not page["redirect"] and page["canonical"] not in locs:
                 warnings.append(f'{page["path"]}: canonical отсутствует в sitemap')
 
     robots = SITE / "robots.txt"
