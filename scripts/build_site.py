@@ -16,6 +16,7 @@ BRANDS = [
     ("ariston", "Ariston", "Коды ошибок газовых котлов Ariston"),
     ("bosch", "Bosch", "Коды ошибок газовых котлов Bosch"),
     ("buderus", "Buderus", "Коды ошибок котлов Buderus"),
+    ("grand-ital", "Grand Ital", "Коды ошибок газовых котлов Grand Ital"),
 ]
 
 FAVICON_SVG = (
@@ -158,7 +159,7 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 <p class="lead">{title}. Расшифровка приведена для серии {model}; у других моделей {brand} значение кода может отличаться.</p>
 <h2>Что означает ошибка {code}</h2><p>{description}</p>
 <h2>Что может сделать пользователь</h2><p>{user_action}</p>
-<table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr></tbody></table>
+<table><tbody><tr><th>Производитель</th><td>{brand}</td></tr><tr><th>Серия</th><td>{model}</td></tr><tr><th>Код</th><td>{code}</td></tr><tr><th>Статус проверки</th><td>Сверено с руководством производителя</td></tr><tr><th>Дата проверки</th><td>{esc(e.get("verified_at", "не указана"))}</td></tr></tbody></table>
 <h2>Официальный источник</h2><p><a href="{source_url}" rel="nofollow noopener">{source_name} (PDF)</a></p>
 <div class="notice">Не снимайте защитные блокировки, не регулируйте газовый клапан и не ремонтируйте электрические узлы самостоятельно. При повторной ошибке обратитесь в авторизованный сервис.</div>
 <p><a href="/oshibkikotla/{brand_slug}/">Все проверенные ошибки {brand}</a></p>
