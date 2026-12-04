@@ -62,7 +62,7 @@ def page(title, description, body, canonical):
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css">
 </head><body>
-<header class="top"><a class="logo" href="/oshibkikotla/">Ошибки котлов</a><span>Справочник неисправностей</span></header>
+<header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span>Справочник неисправностей</span></header>
 <main>{body}</main>
 <footer>Справочник ошибок газовых котлов · Всегда сверяйте код с руководством конкретной модели</footer>
 </body></html>"""
@@ -82,8 +82,8 @@ def main():
     css = """
 :root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9da7b3;--accent:#58a6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(22px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);color:var(--muted)}
-.logo{font-size:20px;font-weight:750;color:var(--text);text-decoration:none}main{max-width:1080px;margin:0 auto;padding:52px 22px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px max(22px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);color:var(--muted)}
+.logo{font-size:20px;font-weight:750;color:var(--text);text-decoration:none}.top-nav{display:flex;gap:18px}.top-nav a{color:var(--accent);text-decoration:none;font-weight:650}.top-nav a:hover{text-decoration:underline}main{max-width:1080px;margin:0 auto;padding:52px 22px 70px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.13;letter-spacing:-1px;margin:0 0 20px}h2{margin-top:38px;font-size:24px}
 p{color:#c9d1d9}.lead{font-size:19px;max-width:850px;color:#c9d1d9}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0}
@@ -92,7 +92,7 @@ p{color:#c9d1d9}.lead{font-size:19px;max-width:850px;color:#c9d1d9}
 a{color:var(--accent)}.notice{padding:18px 20px;border-left:3px solid var(--accent);background:var(--panel);border-radius:8px;margin:28px 0}
 table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}th{background:var(--panel)}
 footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}main{padding-top:36px}table{font-size:14px}}
+@media(max-width:600px){.top{align-items:flex-start;flex-direction:column;gap:10px}.top-nav{order:3}main{padding-top:36px}table{font-size:14px}}
 """
     (SITE / "assets" / "style.css").write_text(css, encoding="utf-8")
 
