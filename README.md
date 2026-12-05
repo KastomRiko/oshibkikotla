@@ -44,4 +44,4 @@ python scripts/update_sources.py
 
 В репозитории Settings → Pages → Build and deployment должен быть выбран **GitHub Actions**.
 
-Адрес каталога: https://kastomriko.github.io/oshibkikotla/
+Адрес каталога: https://korotkow.github.io/oshibkikotla/
