@@ -27,6 +27,22 @@ FAVICON_SVG = (
     '</svg>'
 )
 
+YANDEX_METRIKA = """
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114865521', 'ym');
+
+    ym(114865521, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114865521" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+"""
+
 
 def esc(value):
     return html.escape(str(value or ""), quote=True)
@@ -61,6 +77,7 @@ def page(title, description, body, canonical):
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">\n<script type="application/ld+json">{schema}</script>
 <link rel="stylesheet" href="/oshibkikotla/assets/style.css">
+{YANDEX_METRIKA}
 </head><body>
 <header class="top"><a class="logo" href="/oshibkikotla/">Главная</a><nav class="top-nav"><a href="/oshibkikotla/kody-oshibok/">Каталог ошибок</a></nav><span>Справочник неисправностей</span></header>
 <main>{body}</main>
