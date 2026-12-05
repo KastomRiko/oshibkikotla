@@ -41,7 +41,7 @@ def read_json(path, default):
 
 def page(title, description, body, canonical):
     verification = (
-        '<meta name="yandex-verification" content="a4eab3ffc93a3f04">'
+        '<meta name="yandex-verification" content="bba4b88a5064b4c5" />'
         '<meta name="google-site-verification" content="J0s8G6qbdagPqH50DdB3fyLkryVI2HG400o5mLHJbrE">'
     ) if canonical == BASE + "/" else ""
     schema = json.dumps({
