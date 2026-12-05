@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-BASE = "https://kastomriko.github.io/oshibkikotla"
+BASE = "https://korotkow.github.io/oshibkikotla"
 
 
 class PageParser(HTMLParser):
