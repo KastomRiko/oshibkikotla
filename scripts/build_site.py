@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-BASE = "https://kastomriko.github.io/oshibkikotla"
+BASE = "https://korotkow.github.io/oshibkikotla"
 BRANDS = [
     ("baxi", "Baxi", "Коды ошибок газовых котлов Baxi"),
     ("vaillant", "Vaillant", "Коды ошибок котлов Vaillant"),
